@@ -107,12 +107,13 @@ namespace Vintagestory.GameContent
                 foreach(Entity e in entities){
                     if (e==entity){continue;}
                     if (fullyTamed && (isNonAttackingPlayer(e) || entity.ToleratesDamageFrom(attackedByEntity))){continue;}
-                    if (!IsTargetableEntity(e, 15) && !hasDirectContact(e,minDist,minVerDist)){continue;}
                     
-                    if(nearest==null){
-                        nearest=e;
-                    }else if(nearest.Pos.DistanceTo(entity.Pos)>e.Pos.DistanceTo(entity.Pos)){
-                        nearest=e;
+                    if (IsTargetableEntity(e, 15) && hasDirectContact(e,minDist,minVerDist)){
+                        if(nearest==null){
+                            nearest=e;
+                        }else if(nearest.Pos.DistanceTo(entity.Pos)>e.Pos.DistanceTo(entity.Pos)){
+                            nearest=e;
+                        }
                     }
                 }
                 
